@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COPD Case-Finding Tool</title>
+    <meta
+      name="description"
+      content="COPD case-finding tool to estimate risk and support decisions about confirmatory spirometry."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="layout">
+      <header class="hero card">
+        <p class="tag" id="tag-text">COPD CASE-FINDING TOOL</p>
+        <div class="hero-top">
+          <h1 id="hero-title">COPD Case-Finding Tool</h1>
+
+          <div class="lang-switch" aria-label="Language toggle">
+            <span class="lang-caption">EN</span>
+            <label class="switch" for="lang-toggle">
+              <input type="checkbox" id="lang-toggle" aria-label="Switch language" />
+              <span class="slider"></span>
+            </label>
+            <span class="lang-caption">中文</span>
+          </div>
+        </div>
+
+        <p class="hero-desc" id="hero-desc">
+          Enter clinical and questionnaire information to estimate COPD risk and support decisions about confirmatory spirometry.
+        </p>
+      </header>
+
+      <section class="card form-card">
+        <h2 id="form-title">Patient Inputs</h2>
+        <form id="predict-form" class="form-grid" novalidate>
+          <label>
+            <span id="label-sex">Sex</span>
+            <select name="sex" required>
+              <option value="">Please select</option>
+              <option value="1">Male</option>
+              <option value="0">Female</option>
+            </select>
+          </label>
+
+          <label>
+            <span id="label-age">Age, years</span>
+            <input type="number" name="age" min="40" max="100" step="1" placeholder="e.g. 68" required />
+          </label>
+
+          <label>
+            <span id="label-sq2">Smoking index, pack-years</span>
+            <select name="sq2" required>
+              <option value="">Please select</option>
+              <option value="0">0-14 pack-years</option>
+              <option value="1">15-30 pack-years</option>
+              <option value="2">≥30 pack-years</option>
+            </select>
+          </label>
+
+          <label>
+            <span id="label-sq3">BMI category</span>
+            <select name="sq3" required>
+              <option value="">Please select</option>
+              <option value="7">BMI &lt;18.5 kg/m²</option>
+              <option value="4">BMI 18.5-23.9 kg/m²</option>
+              <option value="1">BMI 24.0-27.9 kg/m²</option>
+              <option value="0">BMI &gt;=28.0 kg/m²</option>
+            </select>
+          </label>
+
+          <label>
+            <span id="label-sq5">Degree of dyspnoea</span>
+            <select name="sq5" required>
+              <option value="">Please select</option>
+              <option value="0">No dyspnoea</option>
+              <option value="2">Dyspnoea when hurrying/climbing slight hill</option>
+              <option value="3">Dyspnoea while normal walking on level ground</option>
+            </select>
+          </label>
+
+          <label>
+            <span id="label-ps5">Activity reduction</span>
+            <select name="ps5" required>
+              <option value="">Please select</option>
+              <option value="0">Strongly disagree / Disagree / Unsure</option>
+              <option value="1">Agree</option>
+              <option value="2">Strongly agree</option>
+            </select>
+          </label>
+
+          <label>
+            <span id="label-pef">PEF, L/min</span>
+            <input type="number" name="pef" min="60" max="1200" step="1" placeholder="e.g. 320" required />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" id="predict-btn">Predict</button>
+            <button type="button" id="reset-btn" class="ghost">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-card" id="result-card" aria-live="polite">
+        <h2 id="result-title">COPD probability estimate</h2>
+        <div class="result-layout">
+          <div class="meter-wrap">
+            <div class="risk-meter" id="risk-meter">
+              <div class="risk-meter-inner">
+                <span class="meter-label" id="meter-label">Estimated COPD probability</span>
+                <strong id="risk-percent">--</strong>
+              </div>
+            </div>
+            <p id="risk-text" class="risk-text">Fill in the form and click Predict.</p>
+          </div>
+
+          <div class="detail-wrap">
+            <div class="metric-row">
+              <span id="risk-proba-label">Predicted probability</span>
+              <strong id="risk-proba">--</strong>
+            </div>
+            <div class="metric-row">
+              <span id="risk-class-label">Threshold status</span>
+              <strong id="risk-class">--</strong>
+            </div>
+            <div class="metric-row">
+              <span id="risk-threshold-label">Operating threshold</span>
+              <strong id="risk-threshold">--</strong>
+            </div>
+            <div class="metric-row">
+              <span id="risk-action-label">Suggested next step</span>
+              <strong id="risk-action">--</strong>
+            </div>
+
+            <h3 id="factors-title">Main predictor contributions</h3>
+            <p class="note-text" id="factors-note">
+              Red bars indicate contributions towards higher predicted COPD probability; blue bars indicate contributions towards lower predicted probability.
+            </p>
+            <div class="shap-wrap" id="shap-wrap">
+              <div class="shap-chart" id="shap-chart"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p id="footer-note">For research and educational use only. This tool does not replace clinical diagnosis or confirmatory spirometry.</p>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
