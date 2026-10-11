@@ -1,0 +1,27 @@
+{
+  "web_version": "1.1.0",
+  "model_file": "xgboost_model.json",
+  "model_sha256": "1ab1d2d6712c544fc9d88c624d1fb203f59babf0fdcde81106c4b314d53c1c84",
+  "model_trees": 141,
+  "feature_order": [
+    "sex",
+    "age",
+    "sq2",
+    "sq3",
+    "sq5",
+    "ps5",
+    "pef"
+  ],
+  "threshold": 0.2140176147222519,
+  "model_status": "original frozen model; not retrained or recalibrated",
+  "shap_method": "exact subset enumeration; tree-path-dependent training cover weights",
+  "shap_output_scale": "raw margin / log-odds",
+  "shap_base_value_native": -1.3107123374938965,
+  "data_processing": "local browser; no input or prediction upload/storage",
+  "reference_cases": "../validation/test_cases.json",
+  "implementation_sha256": {
+    "app.js": "c1b04d26d674037aed7da6ed657b947de2792d9afb2e568e8774af4bb2aa2d44",
+    "index.html": "1da828747c6a66c7680638b34eadde82bd9e05f0a97a83dd5b0139e0713f67d5",
+    "styles.css": "c06fc21c7b6f6b356b05b4b54d1264b6c68045ea6e845b44029022287aa4f42d"
+  }
+}

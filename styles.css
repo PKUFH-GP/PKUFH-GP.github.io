@@ -374,19 +374,9 @@ button.ghost {
   gap: 10px;
 }
 
-.shap-center-line {
-  position: absolute;
-  left: calc(40% + 30%);
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: rgba(20, 33, 39, 0.25);
-  z-index: 1;
-}
-
 .shap-row {
   display: grid;
-  grid-template-columns: 40% 60%;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   min-height: 28px;
@@ -458,3 +448,16 @@ button.ghost {
     height: 14px;
   }
 }
+
+/* Numeric SHAP scale and base/output explanation, retaining the original bars. */
+.shap-bar-track::after {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 1px; background: rgba(20, 33, 39, 0.25);
+}
+.shap-value { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shap-axis { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.shap-axis-row { font-size: 0.75rem; color: var(--ink-soft); }
+.shap-summary { margin-top: 12px; line-height: 1.5; }
+.detail-wrap { min-width: 0; }
+.metric-row { gap: 12px; }
+.metric-row strong { text-align: right; overflow-wrap: anywhere; }

@@ -15,3 +15,6 @@ outputs/
 # Large images not needed for website
 shap力图.png
 
+
+# Native-reference generator only; excludes all training scripts and private data.
+!validation/generate_reference.py

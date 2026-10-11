@@ -1,12 +1,17 @@
 const FEATURE_ORDER = ["sex", "age", "sq2", "sq3", "sq5", "ps5", "pef"];
-const THRESHOLD = 0.2140176147;
+const THRESHOLD = 0.2140176147222519;
+const WEB_VERSION = "1.1.0";
+const INPUT_DOMAINS = {
+  sex: [0, 1], sq2: [0, 1, 2], sq3: [0, 1, 4, 7],
+  sq5: [0, 2, 3], ps5: [0, 1, 2],
+};
 
 const I18N = {
   en: {
     pageTitle: "COPD Case-Finding Tool",
     pageDescription:
       "COPD case-finding tool to estimate risk and support decisions about confirmatory spirometry.",
-    tagText: "COPD CASE-FINDING TOOL",
+    tagText: "COPD CASE-FINDING TOOL · INVESTIGATIONAL",
     heroTitle: "COPD Case-Finding Tool",
     heroDesc:
       "Enter clinical and questionnaire information to estimate COPD risk and support decisions about confirmatory spirometry.",
@@ -29,20 +34,28 @@ const I18N = {
     riskClassLabel: "Threshold status",
     riskActionLabel: "Suggested next step",
     thresholdLabel: "Operating threshold",
-    factorsTitle: "Main predictor contributions",
+    factorsTitle: "Individual SHAP contributions",
     factorsNote:
-      "Red bars indicate contributions towards higher predicted COPD probability; blue bars indicate contributions towards lower predicted probability.",
+      "Red bars increase the model output; blue bars decrease it. SHAP values are in log-odds, not percentage points, and do not indicate causal effects.",
+    shapScale: "SHAP contribution (log-odds)",
+    shapBase: "Base value",
+    shapSum: "Sum of contributions",
+    shapOutput: "Model output",
+    shapLink: "Probability = 1 / (1 + exp(−model output)). Values below are rounded for display.",
+    privacyNote: "Inputs and predictions stay in this browser and are not uploaded or saved by this tool. Loading the page, model and external fonts involves normal web requests. Version 1.1.0.",
     footerNote:
-      "For research and educational use only. This tool does not replace clinical diagnosis or confirmatory spirometry.",
+      "For investigational research use only, to support prioritisation of confirmatory spirometry. This tool does not diagnose COPD. A result below the threshold does not exclude COPD; clinical suspicion should still prompt spirometry.",
     statusIdle: "Fill in the form and click Predict.",
     statusReady: "Tool is ready. Enter patient inputs and run prediction.",
     statusLoadFail: "Model loading failed. Please check assets/xgboost_model.json.",
     classHigh: "Above threshold",
     classLow: "Below threshold",
     actionHigh: "Consider confirmatory spirometry",
-    actionLow: "Routine follow-up based on clinical judgment",
+    actionLow: "Consider spirometry if clinically suspected",
     errorMissing: "Please complete this field:",
     errorInvalid: "This field requires a valid number:",
+    errorRange: "Enter age 40–100 years and PEF 60–1200 L/min, using whole years for age.",
+    errorCategory: "Please select an available category:",
     featureLabels: {
       sex: "Sex",
       age: "Age",
@@ -54,7 +67,7 @@ const I18N = {
     },
     valueLabels: {
       sex: { "1": "male", "0": "female" },
-      sq2: { "0": "0–14 pack-years", "1": "15–30 pack-years", "2": "≥30 pack-years" },
+      sq2: { "0": "<15 pack-years", "1": "15–<30 pack-years", "2": "≥30 pack-years" },
       sq3: {
         "7": "<18.5 kg/m²",
         "4": "18.5–23.9 kg/m²",
@@ -80,8 +93,8 @@ const I18N = {
         { value: "0", label: "Female" },
       ],
       sq2: [
-        { value: "0", label: "0-14 pack-years" },
-        { value: "1", label: "15-30 pack-years" },
+        { value: "0", label: "<15 pack-years" },
+        { value: "1", label: "15–<30 pack-years" },
         { value: "2", label: "≥30 pack-years" },
       ],
       sq3: [
@@ -106,7 +119,7 @@ const I18N = {
     pageTitle: "COPD 病例发现工具",
     pageDescription:
       "COPD 病例发现工具，用于估计风险并支持转诊进行确证性肺功能检查。",
-    tagText: "COPD 病例发现工具",
+    tagText: "COPD 病例发现工具 · 研究用途",
     heroTitle: "COPD 病例发现工具",
     heroDesc:
       "输入临床与问卷信息，估算 COPD 风险并支持转诊进行确证性肺功能检查。",
@@ -126,22 +139,30 @@ const I18N = {
     resultTitle: "风险评估结果",
     meterLabel: "预测慢阻肺风险",
     riskProbaLabel: "预测概率",
-    riskClassLabel: "风险分类",
+    riskClassLabel: "阈值状态",
     riskActionLabel: "建议措施",
     thresholdLabel: "模型阈值",
-    factorsTitle: "影响本次结果的主要因素",
-    factorsNote: "红色条增加预测慢阻肺风险；蓝色条降低预测慢阻肺风险。",
+    factorsTitle: "本次预测的 SHAP 贡献",
+    factorsNote: "红色条增加模型输出，蓝色条降低模型输出。SHAP 值的单位为 log-odds（对数优势），不是概率的百分点，也不代表因果作用。",
+    shapScale: "SHAP 贡献（log-odds）",
+    shapBase: "基准值",
+    shapSum: "各项贡献之和",
+    shapOutput: "模型输出",
+    shapLink: "概率 = 1 / (1 + exp(−模型输出))。以下数值仅在显示时四舍五入。",
+    privacyNote: "输入和预测在本浏览器内处理，本工具不上传或保存这些信息。加载页面、模型和外部字体仍涉及正常网络请求。版本 1.1.0。",
     footerNote:
-      "仅用于科研与教学用途。本工具不能替代临床诊断或确证性肺功能检查。",
+      "本工具仅供研究，用于辅助确定确证性肺功能检查的优先级，不能诊断 COPD。低于阈值不能排除 COPD；临床怀疑者仍应进行肺功能检查。",
     statusIdle: "请填写表单后点击“开始预测”。",
     statusReady: "工具已就绪，请输入患者信息并进行预测。",
     statusLoadFail: "模型加载失败，请检查 assets/xgboost_model.json 文件。",
     classHigh: "高于阈值",
     classLow: "低于阈值",
     actionHigh: "建议进一步行确证性肺功能检查",
-    actionLow: "依据临床判断进行常规随访",
+    actionLow: "临床怀疑者仍应行肺功能检查",
     errorMissing: "请完整填写字段：",
     errorInvalid: "字段需要有效数字：",
+    errorRange: "年龄请输入40–100岁，PEF请输入60–1200 L/min，年龄使用整数，PEF可保留小数。",
+    errorCategory: "请选择已有的分类选项：",
     featureLabels: {
       sex: "性别",
       age: "年龄",
@@ -153,7 +174,7 @@ const I18N = {
     },
     valueLabels: {
       sex: { "1": "男", "0": "女" },
-      sq2: { "0": "0–14包年", "1": "15–30包年", "2": "≥30包年" },
+      sq2: { "0": "<15包年", "1": "15–<30包年", "2": "≥30包年" },
       sq3: {
         "7": "<18.5 kg/m²",
         "4": "18.5–23.9 kg/m²",
@@ -179,8 +200,8 @@ const I18N = {
         { value: "0", label: "女" },
       ],
       sq2: [
-        { value: "0", label: "0~14 包·年" },
-        { value: "1", label: "15~30 包·年" },
+        { value: "0", label: "<15 包·年" },
+        { value: "1", label: "15–<30 包·年" },
         { value: "2", label: ">=30 包·年" },
       ],
       sq3: [
@@ -242,6 +263,8 @@ const els = {
   factorsTitle: document.querySelector("#factors-title"),
   factorsNote: document.querySelector("#factors-note"),
   footerNote: document.querySelector("#footer-note"),
+  privacyNote: document.querySelector("#privacy-note"),
+  shapSummary: document.querySelector("#shap-summary"),
 };
 
 boot();
@@ -256,6 +279,12 @@ async function boot() {
   });
   els.form.addEventListener("submit", onSubmit);
   els.resetBtn.addEventListener("click", onReset);
+  els.form.addEventListener("input", () => {
+    if (state.lastResult) {
+      state.lastResult = null;
+      renderIdle();
+    }
+  });
 
   try {
     state.predictor = await loadPredictor("./assets/xgboost_model.json");
@@ -304,6 +333,7 @@ function applyLanguage(lang) {
   els.factorsTitle.textContent = tx.factorsTitle;
   els.factorsNote.textContent = tx.factorsNote;
   els.footerNote.textContent = tx.footerNote;
+  els.privacyNote.textContent = tx.privacyNote;
 
   const ageInput = els.form.elements.age;
   const pefInput = els.form.elements.pef;
@@ -364,7 +394,9 @@ async function loadPredictor(modelPath) {
   const treeModel = learner?.gradient_booster?.model;
   const trees = treeModel?.trees;
 
-  if (!Array.isArray(featureNames) || !Array.isArray(trees)) {
+  if (!Array.isArray(featureNames) || featureNames.join(",") !== FEATURE_ORDER.join(",") ||
+      !Array.isArray(trees) || trees.length !== 141 ||
+      learner?.objective?.name !== "binary:logistic") {
     throw new Error("Invalid model structure.");
   }
 
@@ -375,14 +407,14 @@ async function loadPredictor(modelPath) {
 }
 
 function parseBaseScore(rawValue) {
-  if (typeof rawValue === "number") return rawValue;
+  if (typeof rawValue === "number" && Number.isFinite(rawValue) && rawValue > 0 && rawValue < 1) return rawValue;
   if (typeof rawValue === "string") {
     const cleaned = rawValue.replace(/[\[\]\s]/g, "");
     const first = cleaned.split(",")[0];
     const val = Number(first);
     if (Number.isFinite(val) && val > 0 && val < 1) return val;
   }
-  return 0.5;
+  throw new Error("Invalid model base score.");
 }
 
 function onSubmit(event) {
@@ -391,6 +423,8 @@ function onSubmit(event) {
 
   const payload = readFormValues();
   if (!payload.valid) {
+    state.lastResult = null;
+    renderIdle();
     els.riskText.textContent = payload.message;
     return;
   }
@@ -424,6 +458,13 @@ function readFormValues() {
     const num = Number(value);
     if (!Number.isFinite(num)) {
       return { valid: false, message: `${tx.errorInvalid} ${label}` };
+    }
+    if (INPUT_DOMAINS[feature] && !INPUT_DOMAINS[feature].includes(num)) {
+      return { valid: false, message: `${tx.errorCategory} ${label}` };
+    }
+    if ((feature === "age" && (!Number.isInteger(num) || num < 40 || num > 100)) ||
+        (feature === "pef" && (num < 60 || num > 1200))) {
+      return { valid: false, message: tx.errorRange };
     }
     features[feature] = num;
   }
@@ -469,7 +510,8 @@ function evaluateTreeSubset(tree, featureValues, subsetMask, node = 0) {
 
 function computeSubsetMargins(features, predictor) {
   const { featureNames, trees, baseMargin } = predictor;
-  const featureValues = featureNames.map((name) => Number(features[name]));
+  // Native XGBoost converts numerical inputs to float32 before tree traversal.
+  const featureValues = featureNames.map((name) => Math.fround(Number(features[name])));
   const numFeatures = featureNames.length;
   const numSubsets = 1 << numFeatures;
 
@@ -537,6 +579,8 @@ function predict(features, predictor) {
 
   return {
     probability,
+    baseValue: margins[0],
+    outputMargin,
     threshold: THRESHOLD,
     isCopd: probability >= THRESHOLD,
     contributionRows: featureNames.map((name, idx) => ({
@@ -577,12 +621,14 @@ function renderFactors(result) {
     ...rows.map((r) => Math.abs(r.contrib))
   );
 
-  const centerLine = `<div class="shap-center-line" aria-hidden="true"></div>`;
   const rowHtml = rows
     .map((row) => shapRowHtml(row, maxAbs, tx))
     .join("");
 
-  els.shapChart.innerHTML = centerLine + rowHtml;
+  const axis = `<div class="shap-row shap-axis-row"><span>${escapeXml(tx.shapScale)}</span><div class="shap-axis"><span>−${maxAbs.toFixed(2)}</span><span>0</span><span>+${maxAbs.toFixed(2)}</span></div></div>`;
+  els.shapChart.innerHTML = rowHtml + axis;
+  const sum = result.contributionRows.reduce((total, row) => total + row.contrib, 0);
+  els.shapSummary.textContent = `${tx.shapBase}: ${result.baseValue.toFixed(3)}; ${tx.shapSum}: ${sum.toFixed(3)}; ${tx.shapOutput}: ${result.outputMargin.toFixed(3)} (= ${result.baseValue.toFixed(3)} + ${sum.toFixed(3)}). ${tx.shapLink}`;
 }
 
 function shapRowHtml(row, maxAbs, tx) {
@@ -601,7 +647,7 @@ function shapRowHtml(row, maxAbs, tx) {
 
   return `
     <div class="shap-row">
-      <div class="shap-label">${escapeXml(label)}</div>
+      <div class="shap-label">${escapeXml(label)} <span class="shap-value">(${row.contrib >= 0 ? "+" : ""}${row.contrib.toFixed(3)})</span></div>
       <div class="shap-bar-track">
         <div class="shap-bar ${barClass}" style="${barStyle}" aria-hidden="true"></div>
       </div>
@@ -632,6 +678,7 @@ function formatFactorLabel(feature, value, tx) {
 
 function renderEmptyFactors() {
   els.shapChart.innerHTML = "";
+  els.shapSummary.textContent = "";
 }
 
 function renderIdle() {

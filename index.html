@@ -23,7 +23,7 @@
 
     <main class="layout">
       <header class="hero card">
-        <p class="tag" id="tag-text">COPD CASE-FINDING TOOL</p>
+        <p class="tag" id="tag-text">COPD CASE-FINDING TOOL · INVESTIGATIONAL</p>
         <div class="hero-top">
           <h1 id="hero-title">COPD Case-Finding Tool</h1>
 
@@ -63,8 +63,8 @@
             <span id="label-sq2">Smoking index, pack-years</span>
             <select name="sq2" required>
               <option value="">Please select</option>
-              <option value="0">0-14 pack-years</option>
-              <option value="1">15-30 pack-years</option>
+              <option value="0">&lt;15 pack-years</option>
+              <option value="1">15–&lt;30 pack-years</option>
               <option value="2">≥30 pack-years</option>
             </select>
           </label>
@@ -102,7 +102,7 @@
 
           <label>
             <span id="label-pef">PEF, L/min</span>
-            <input type="number" name="pef" min="60" max="1200" step="1" placeholder="e.g. 320" required />
+            <input type="number" name="pef" min="60" max="1200" step="any" placeholder="e.g. 320" required />
           </label>
 
           <div class="form-actions">
@@ -145,10 +145,11 @@
 
             <h3 id="factors-title">Main predictor contributions</h3>
             <p class="note-text" id="factors-note">
-              Red bars indicate contributions towards higher predicted COPD probability; blue bars indicate contributions towards lower predicted probability.
+              Red bars increase the model output; blue bars decrease it. SHAP values are in log-odds, not percentage points, and do not indicate causal effects.
             </p>
             <div class="shap-wrap" id="shap-wrap">
               <div class="shap-chart" id="shap-chart"></div>
+              <p class="note-text shap-summary" id="shap-summary"></p>
             </div>
           </div>
         </div>
@@ -156,7 +157,8 @@
     </main>
 
     <footer class="footer">
-      <p id="footer-note">For research and educational use only. This tool does not replace clinical diagnosis or confirmatory spirometry.</p>
+      <p id="footer-note">For investigational research use only, to support prioritisation of confirmatory spirometry. This tool does not diagnose COPD. A result below the threshold does not exclude COPD; clinical suspicion should still prompt spirometry.</p>
+      <p id="privacy-note"></p>
     </footer>
 
     <script src="./app.js" defer></script>

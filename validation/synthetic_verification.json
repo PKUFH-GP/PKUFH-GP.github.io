@@ -1,0 +1,15 @@
+{
+  "web_version": "1.1.0",
+  "model_sha256": "1ab1d2d6712c544fc9d88c624d1fb203f59babf0fdcde81106c4b314d53c1c84",
+  "cases_checked": 52,
+  "maximum_absolute_errors": {
+    "probability": 1.198062113960674e-7,
+    "output_margin": 6.111959831578417e-7,
+    "base_value": 9.52561829414833e-9,
+    "shap": 3.2913307324022867e-7,
+    "additivity": 6.661338147750939e-16
+  },
+  "classification_mismatches": 0,
+  "input_validation": "passed",
+  "status": "passed"
+}
