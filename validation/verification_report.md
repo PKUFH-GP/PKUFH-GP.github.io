@@ -19,7 +19,7 @@ All 52 published cases are synthetic. The 1,952 participant records were checked
 
 ## Actual browser checks
 
-Browser: Codex in-app browser (WebKit), desktop default width 1280 px and mobile viewport 390 × 844 px. The following checks were performed on the revised local page:
+Browser: WebKit, desktop default width 1280 px and mobile viewport 390 × 844 px. The following checks were performed on the revised local page:
 
 - English synthetic screenshot example: probability 84.8%, threshold 21.4%, seven labelled numeric contributions, base value −1.311 and output margin 1.720.
 - Switching to Chinese preserved input values, probability and threshold while translating result labels and instructions.
