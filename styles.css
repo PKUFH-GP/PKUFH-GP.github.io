@@ -213,14 +213,30 @@ h1 {
 }
 
 .form-grid {
+  border: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .form-grid label {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   gap: 8px;
+}
+
+#pef-hint {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
 }
 
 .form-grid span {

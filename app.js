@@ -1,6 +1,6 @@
 const FEATURE_ORDER = ["sex", "age", "sq2", "sq3", "sq5", "ps5", "pef"];
 const THRESHOLD = 0.2140176147222519;
-const WEB_VERSION = "1.1.0";
+const WEB_VERSION = "1.1.1";
 const INPUT_DOMAINS = {
   sex: [0, 1], sq2: [0, 1, 2], sq3: [0, 1, 4, 7],
   sq5: [0, 2, 3], ps5: [0, 1, 2],
@@ -14,15 +14,16 @@ const I18N = {
     tagText: "COPD CASE-FINDING TOOL · INVESTIGATIONAL",
     heroTitle: "COPD Case-Finding Tool",
     heroDesc:
-      "Enter clinical and questionnaire information to estimate COPD risk and support decisions about confirmatory spirometry.",
+      "For adults aged 40 years or older attending primary care. Use the model at initial assessment to prioritise confirmatory spirometry.",
     formTitle: "Patient Inputs",
     labelSex: "Sex",
     labelAge: "Age, years",
     labelSq2: "Smoking index, pack-years",
     labelSq3: "BMI category",
     labelSq5: "Degree of dyspnoea",
-    labelPs5: "Activity reduction",
-    labelPef: "PEF, L/min",
+    labelPs5: "In the past 12 months, I have done less than I used to because of my breathing problems.",
+    labelPef: "Pre-bronchodilator PEF, L/min",
+    pefHint: "Enter the highest acceptable reading from repeat measurements.",
     selectPlaceholder: "Please select",
     agePlaceholder: "e.g. 68",
     pefPlaceholder: "e.g. 320",
@@ -41,13 +42,14 @@ const I18N = {
     shapBase: "Base value",
     shapSum: "Sum of contributions",
     shapOutput: "Model output",
-    shapLink: "Probability = 1 / (1 + exp(−model output)). Values below are rounded for display.",
-    privacyNote: "Inputs and predictions stay in this browser and are not uploaded or saved by this tool. Loading the page, model and external fonts involves normal web requests. Version 1.1.0.",
+    shapLink: "Probability = 1 / (1 + exp(−model output)). Values are rounded for display.",
+    privacyNote: "Inputs and predictions stay in this browser and are not uploaded or saved by this tool. Loading the page, model and external fonts involves normal web requests. Version 1.1.1.",
     footerNote:
       "For investigational research use only, to support prioritisation of confirmatory spirometry. This tool does not diagnose COPD. A result below the threshold does not exclude COPD; clinical suspicion should still prompt spirometry.",
     statusIdle: "Fill in the form and click Predict.",
     statusReady: "Tool is ready. Enter patient inputs and run prediction.",
-    statusLoadFail: "Model loading failed. Please check assets/xgboost_model.json.",
+    statusLoading: "Loading the calculator. If the fields stay disabled, reload the page with JavaScript enabled.",
+    statusLoadFail: "The model could not be loaded. Reload the page to try again.",
     classHigh: "Above threshold",
     classLow: "Below threshold",
     actionHigh: "Consider confirmatory spirometry",
@@ -62,7 +64,7 @@ const I18N = {
       sq2: "Smoking index",
       sq3: "BMI category",
       sq5: "Degree of dyspnoea",
-      ps5: "Activity reduction",
+      ps5: "Reduced activity due to breathing problems",
       pef: "PEF",
     },
     valueLabels: {
@@ -122,15 +124,16 @@ const I18N = {
     tagText: "COPD 病例发现工具 · 研究用途",
     heroTitle: "COPD 病例发现工具",
     heroDesc:
-      "输入临床与问卷信息，估算 COPD 风险并支持转诊进行确证性肺功能检查。",
+      "适用于年龄 ≥40 岁的基层就诊者，供初次评估时判断应优先为哪些人安排确证性肺功能检查。",
     formTitle: "患者输入",
     labelSex: "性别",
     labelAge: "年龄，岁",
     labelSq2: "吸烟指数，包·年",
     labelSq3: "BMI 分级",
     labelSq5: "气促程度",
-    labelPs5: "活动受限",
-    labelPef: "PEF，L/min",
+    labelPs5: "过去 12 个月，我因呼吸问题而比以前活动得少。",
+    labelPef: "支气管舒张剂前呼气峰流量（PEF），L/min",
+    pefHint: "请填写重复测量中符合质量要求的最高值。",
     selectPlaceholder: "请选择",
     agePlaceholder: "例如 68",
     pefPlaceholder: "例如 320",
@@ -148,13 +151,14 @@ const I18N = {
     shapBase: "基准值",
     shapSum: "各项贡献之和",
     shapOutput: "模型输出",
-    shapLink: "概率 = 1 / (1 + exp(−模型输出))。以下数值仅在显示时四舍五入。",
-    privacyNote: "输入和预测在本浏览器内处理，本工具不上传或保存这些信息。加载页面、模型和外部字体仍涉及正常网络请求。版本 1.1.0。",
+    shapLink: "概率 = 1 / (1 + exp(−模型输出))。显示数值均经四舍五入。",
+    privacyNote: "输入和预测在本浏览器内处理，本工具不上传或保存这些信息。加载页面、模型和外部字体仍涉及正常网络请求。版本 1.1.1。",
     footerNote:
       "本工具仅供研究，用于辅助确定确证性肺功能检查的优先级，不能诊断 COPD。低于阈值不能排除 COPD；临床怀疑者仍应进行肺功能检查。",
     statusIdle: "请填写表单后点击“开始预测”。",
     statusReady: "工具已就绪，请输入患者信息并进行预测。",
-    statusLoadFail: "模型加载失败，请检查 assets/xgboost_model.json 文件。",
+    statusLoading: "正在加载计算器。如始终无法填写，请启用 JavaScript 后刷新页面。",
+    statusLoadFail: "模型加载失败，请刷新页面后重试。",
     classHigh: "高于阈值",
     classLow: "低于阈值",
     actionHigh: "建议进一步行确证性肺功能检查",
@@ -169,7 +173,7 @@ const I18N = {
       sq2: "吸烟指数",
       sq3: "BMI 分级",
       sq5: "气促程度",
-      ps5: "活动受限",
+      ps5: "因呼吸问题减少活动",
       pef: "PEF",
     },
     valueLabels: {
@@ -232,6 +236,9 @@ const state = {
 
 const els = {
   form: document.querySelector("#predict-form"),
+  fields: document.querySelector("#predict-fields"),
+  loadStatus: document.querySelector("#load-status"),
+  pefHint: document.querySelector("#pef-hint"),
   resetBtn: document.querySelector("#reset-btn"),
   predictBtn: document.querySelector("#predict-btn"),
   langToggle: document.querySelector("#lang-toggle"),
@@ -288,6 +295,8 @@ async function boot() {
 
   try {
     state.predictor = await loadPredictor("./assets/xgboost_model.json");
+    els.fields.disabled = false;
+    els.loadStatus.hidden = true;
     if (!state.lastResult) {
       els.riskText.textContent = t().statusReady;
     }
@@ -295,6 +304,7 @@ async function boot() {
     console.error(error);
     els.riskText.textContent = t().statusLoadFail;
     els.predictBtn.disabled = true;
+    els.loadStatus.textContent = t().statusLoadFail;
   }
 }
 
@@ -322,6 +332,8 @@ function applyLanguage(lang) {
   els.labelSq5.textContent = tx.labelSq5;
   els.labelPs5.textContent = tx.labelPs5;
   els.labelPef.textContent = tx.labelPef;
+  els.pefHint.textContent = tx.pefHint;
+  els.loadStatus.textContent = els.predictBtn.disabled ? tx.statusLoadFail : tx.statusLoading;
   els.predictBtn.textContent = tx.predictBtn;
   els.resetBtn.textContent = tx.resetBtn;
   els.resultTitle.textContent = tx.resultTitle;

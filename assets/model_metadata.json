@@ -1,5 +1,5 @@
 {
-  "web_version": "1.1.0",
+  "web_version": "1.1.1",
   "model_file": "xgboost_model.json",
   "model_sha256": "1ab1d2d6712c544fc9d88c624d1fb203f59babf0fdcde81106c4b314d53c1c84",
   "model_trees": 141,
@@ -20,8 +20,8 @@
   "data_processing": "local browser; no input or prediction upload/storage",
   "reference_cases": "../validation/test_cases.json",
   "implementation_sha256": {
-    "app.js": "c1b04d26d674037aed7da6ed657b947de2792d9afb2e568e8774af4bb2aa2d44",
-    "index.html": "d5e9565cf59c0fc372ec3687b4eff6738b7a74bba64a90ea4d449a43e814f36c",
-    "styles.css": "f48731b11b896dd160cf8172d9c819624f7ac263920580e202849e332452db59"
+    "app.js": "4de379f2a9580cd717ebc9469e718a16f45977b53c9a43d8a87ff240c9fc4d14",
+    "index.html": "b675fa646b1adb8e188c7df7e34a0aa41f58cbbe0c8297bcb181423f38d0f69d",
+    "styles.css": "91094e30de4fb5a42a9d5805cd904540919b4abf200b412cb2de2135d8c9fc13"
   }
 }

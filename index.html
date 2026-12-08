@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>COPD Case-Finding Tool</title>
     <meta
@@ -14,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=ZCOOL+XiaoWei&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=1.1.1" />
   </head>
   <body>
     <div class="bg-orb orb-a"></div>
@@ -38,77 +39,81 @@
         </div>
 
         <p class="hero-desc" id="hero-desc">
-          Enter clinical and questionnaire information to estimate COPD risk and support decisions about confirmatory spirometry.
+          For adults aged 40 years or older attending primary care. Use the model at initial assessment to prioritise confirmatory spirometry.
         </p>
       </header>
 
       <section class="card form-card">
         <h2 id="form-title">Patient Inputs</h2>
-        <form id="predict-form" class="form-grid" novalidate>
-          <label>
-            <span id="label-sex">Sex</span>
-            <select name="sex" required>
-              <option value="">Please select</option>
-              <option value="1">Male</option>
-              <option value="0">Female</option>
-            </select>
-          </label>
+        <p id="load-status" role="status">Loading the calculator. If the fields stay disabled, reload the page with JavaScript enabled. / 如始终无法填写，请启用 JavaScript 后刷新页面。</p>
+        <form id="predict-form" autocomplete="off" novalidate>
+          <fieldset id="predict-fields" class="form-grid" aria-labelledby="form-title" disabled>
+            <label>
+              <span id="label-sex">Sex</span>
+              <select name="sex" required>
+                <option value="">Please select</option>
+                <option value="1">Male</option>
+                <option value="0">Female</option>
+              </select>
+            </label>
 
-          <label>
-            <span id="label-age">Age, years</span>
-            <input type="number" name="age" min="40" max="100" step="1" placeholder="e.g. 68" required />
-          </label>
+            <label>
+              <span id="label-age">Age, years</span>
+              <input type="number" name="age" min="40" max="100" step="1" placeholder="e.g. 68" required />
+            </label>
 
-          <label>
-            <span id="label-sq2">Smoking index, pack-years</span>
-            <select name="sq2" required>
-              <option value="">Please select</option>
-              <option value="0">&lt;15 pack-years</option>
-              <option value="1">15–&lt;30 pack-years</option>
-              <option value="2">≥30 pack-years</option>
-            </select>
-          </label>
+            <label>
+              <span id="label-sq2">Smoking index, pack-years</span>
+              <select name="sq2" required>
+                <option value="">Please select</option>
+                <option value="0">&lt;15 pack-years</option>
+                <option value="1">15–&lt;30 pack-years</option>
+                <option value="2">≥30 pack-years</option>
+              </select>
+            </label>
 
-          <label>
-            <span id="label-sq3">BMI category</span>
-            <select name="sq3" required>
-              <option value="">Please select</option>
-              <option value="7">BMI &lt;18.5 kg/m²</option>
-              <option value="4">BMI 18.5-23.9 kg/m²</option>
-              <option value="1">BMI 24.0-27.9 kg/m²</option>
-              <option value="0">BMI &gt;=28.0 kg/m²</option>
-            </select>
-          </label>
+            <label>
+              <span id="label-sq3">BMI category</span>
+              <select name="sq3" required>
+                <option value="">Please select</option>
+                <option value="7">BMI &lt;18.5 kg/m²</option>
+                <option value="4">BMI 18.5-23.9 kg/m²</option>
+                <option value="1">BMI 24.0-27.9 kg/m²</option>
+                <option value="0">BMI &gt;=28.0 kg/m²</option>
+              </select>
+            </label>
 
-          <label>
-            <span id="label-sq5">Degree of dyspnoea</span>
-            <select name="sq5" required>
-              <option value="">Please select</option>
-              <option value="0">No dyspnoea</option>
-              <option value="2">Dyspnoea when hurrying/climbing slight hill</option>
-              <option value="3">Dyspnoea while normal walking on level ground</option>
-            </select>
-          </label>
+            <label>
+              <span id="label-sq5">Degree of dyspnoea</span>
+              <select name="sq5" required>
+                <option value="">Please select</option>
+                <option value="0">No dyspnoea</option>
+                <option value="2">Dyspnoea when hurrying/climbing slight hill</option>
+                <option value="3">Dyspnoea while normal walking on level ground</option>
+              </select>
+            </label>
 
-          <label>
-            <span id="label-ps5">Activity reduction</span>
-            <select name="ps5" required>
-              <option value="">Please select</option>
-              <option value="0">Strongly disagree / Disagree / Unsure</option>
-              <option value="1">Agree</option>
-              <option value="2">Strongly agree</option>
-            </select>
-          </label>
+            <label>
+              <span id="label-ps5">In the past 12 months, I have done less than I used to because of my breathing problems.</span>
+              <select name="ps5" required>
+                <option value="">Please select</option>
+                <option value="0">Strongly disagree / Disagree / Unsure</option>
+                <option value="1">Agree</option>
+                <option value="2">Strongly agree</option>
+              </select>
+            </label>
 
-          <label>
-            <span id="label-pef">PEF, L/min</span>
-            <input type="number" name="pef" min="60" max="1200" step="any" placeholder="e.g. 320" required />
-          </label>
+            <label>
+              <span id="label-pef">Pre-bronchodilator PEF, L/min</span>
+              <input type="number" name="pef" aria-describedby="pef-hint" min="60" max="1200" step="any" placeholder="e.g. 320" required />
+              <small id="pef-hint">Enter the highest acceptable reading from repeat measurements.</small>
+            </label>
 
-          <div class="form-actions">
-            <button type="submit" id="predict-btn">Predict</button>
-            <button type="button" id="reset-btn" class="ghost">Reset</button>
-          </div>
+            <div class="form-actions">
+              <button type="submit" id="predict-btn">Predict</button>
+              <button type="button" id="reset-btn" class="ghost">Reset</button>
+            </div>
+          </fieldset>
         </form>
       </section>
 
@@ -122,7 +127,7 @@
                 <strong id="risk-percent">--</strong>
               </div>
             </div>
-            <p class="calibration-note" id="calibration-note-meter"><span lang="en">This estimate is based on the study population and concerns single-visit spirometry-defined COPD. The model overpredicted COPD in Dalian. The percentage shown has not been established as an accurate individual probability in routine primary care.</span><span lang="zh-CN">此估计基于研究人群，结局为单次就诊肺功能检查定义的 COPD。模型在大连队列中总体高估了 COPD 概率。尚未证实所示百分比能准确代表常规基层就诊者的个体患病概率。</span></p>
+            <p class="calibration-note" id="calibration-note-meter"><span lang="en">Study estimate. The model overpredicted COPD in Dalian. Individual accuracy in routine care remains uncertain.</span><span lang="zh-CN">研究人群的估计值。模型在大连总体高估了患病概率，在常规诊疗中对个体的估计仍有不确定性。</span></p>
             <p id="risk-text" class="risk-text">Fill in the form and click Predict.</p>
           </div>
 
@@ -140,13 +145,13 @@
               <span id="risk-threshold-label">Operating threshold</span>
               <strong id="risk-threshold">--</strong>
             </div>
-            <p class="calibration-note" id="threshold-note"><span lang="en">This threshold is investigational. Small differences around it may change classification. Sensitivity was lower in women and participants reporting limited smoking exposure. A low score should not delay clinically indicated spirometry.</span><span lang="zh-CN">此阈值仅供研究。阈值附近的小幅差异可能改变分类。女性及报告吸烟暴露较少的参与者中，灵敏度较低。低分不应延迟有临床指征的肺功能检查。</span></p>
+            <p class="calibration-note" id="threshold-note"><span lang="en">This threshold is investigational. Classification uses unrounded values. Small differences around it may change classification. Sensitivity was lower in women and participants reporting limited smoking exposure. A low score should not delay clinically indicated spirometry.</span><span lang="zh-CN">此阈值仅供研究。分类按未四舍五入的数值判定。阈值附近的小幅差异可能改变分类。女性及报告吸烟暴露较少的参与者中，灵敏度较低。低分不应延迟有临床指征的肺功能检查。</span></p>
             <div class="metric-row">
               <span id="risk-action-label">Suggested next step</span>
               <strong id="risk-action">--</strong>
             </div>
 
-            <h3 id="factors-title">Main predictor contributions</h3>
+            <h3 id="factors-title">Individual SHAP contributions</h3>
             <p class="note-text" id="factors-note">
               Red bars increase the model output; blue bars decrease it. SHAP values are in log-odds, not percentage points, and do not indicate causal effects.
             </p>
@@ -164,6 +169,6 @@
       <p id="privacy-note"></p>
     </footer>
 
-    <script src="./app.js" defer></script>
+    <script src="./app.js?v=1.1.1" defer></script>
   </body>
 </html>

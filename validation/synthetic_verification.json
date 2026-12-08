@@ -1,5 +1,5 @@
 {
-  "web_version": "1.1.0",
+  "web_version": "1.1.1",
   "model_sha256": "1ab1d2d6712c544fc9d88c624d1fb203f59babf0fdcde81106c4b314d53c1c84",
   "cases_checked": 52,
   "maximum_absolute_errors": {

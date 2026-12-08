@@ -2,7 +2,7 @@
 
 [Online calculator / 在线工具](https://pkufh-gp.github.io/)
 
-Version **1.1.0**. Investigational research implementation for prioritising confirmatory spirometry. It does not diagnose COPD or replace clinical judgement. A result below the threshold does not exclude COPD.
+Version **1.1.1**. Investigational research implementation for prioritising confirmatory spirometry. It does not diagnose COPD or replace clinical judgement. A result below the threshold does not exclude COPD.
 
 ## Frozen model and deployment
 
@@ -25,8 +25,8 @@ The calculator uses `assets/xgboost_model.json`, the original seven-predictor, 1
 | Smoking index / 吸烟指数 | sq2 | Pack-years 包年: <15 = 0; 15–<30 = 1; ≥30 = 2 |
 | BMI category / BMI分级 | sq3 | kg/m²: ≥28 = 0; 24.0–27.9 = 1; 18.5–23.9 = 4; <18.5 = 7 |
 | Degree of dyspnoea / 气促程度 | sq5 | None 无 = 0; hurrying/climbing a slight hill 快走或爬缓坡 = 2; normal walking on level ground 平地正常行走 = 3 |
-| Activity reduction / 活动受限 | ps5 | Strongly disagree/disagree/unsure 强烈反对/反对/不确定 = 0; agree 同意 = 1; strongly agree 非常同意 = 2 |
-| PEF / 呼气峰值流量 | pef | L/min; 60–1200; decimals accepted |
+| Reduced activity due to breathing problems in the past 12 months / 过去 12 个月因呼吸问题减少活动 | ps5 | Strongly disagree/disagree/unsure 强烈反对/反对/不确定 = 0; agree 同意 = 1; strongly agree 非常同意 = 2 |
+| Pre-bronchodilator PEF / 支气管舒张剂前呼气峰流量 | pef | L/min; 60–1200; decimals accepted |
 
 Age and PEF bounds are interface input checks, not a claim that every value within these bounds has been clinically validated. All seven inputs are required. Invalid categories, non-finite numbers and values outside the interface bounds are rejected. Changing an input clears the previous prediction.
 

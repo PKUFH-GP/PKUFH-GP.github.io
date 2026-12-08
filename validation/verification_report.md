@@ -1,6 +1,12 @@
-# Calculator verification report — version 1.1.0
+# Calculator verification report
 
-Checked: 11 October 2026. Deployment code: `app.js`; original frozen model: `assets/xgboost_model.json`.
+Original verification: version 1.1.0, 11 October 2026. Deployment code: `app.js`; original frozen model: `assets/xgboost_model.json`.
+
+## Interface version 1.1.1 — 8 December 2026
+
+The 52 published synthetic cases matched the native references within the original tolerances, with no threshold classification discrepancies. The 28 cases intended for form entry were also checked through the form in Chromium. The fitted model, numerical prediction and SHAP functions, and full-precision threshold are identical to the preceding implementation.
+
+Checks covered English and Chinese results, widths from 320 to 1280 px, retention of inputs on language switching, clearing of stale results, invalid inputs and reset. Two near-threshold examples both displayed 21.4%, with different classifications according to their unrounded values. The form stays disabled if the script or model is unavailable. Native form submission is blocked by the page policy. Only synthetic examples were used for these interface checks.
 
 ## Numerical agreement with native XGBoost
 
