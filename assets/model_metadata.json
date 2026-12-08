@@ -21,7 +21,7 @@
   "reference_cases": "../validation/test_cases.json",
   "implementation_sha256": {
     "app.js": "c1b04d26d674037aed7da6ed657b947de2792d9afb2e568e8774af4bb2aa2d44",
-    "index.html": "1da828747c6a66c7680638b34eadde82bd9e05f0a97a83dd5b0139e0713f67d5",
-    "styles.css": "c06fc21c7b6f6b356b05b4b54d1264b6c68045ea6e845b44029022287aa4f42d"
+    "index.html": "d5e9565cf59c0fc372ec3687b4eff6738b7a74bba64a90ea4d449a43e814f36c",
+    "styles.css": "f48731b11b896dd160cf8172d9c819624f7ac263920580e202849e332452db59"
   }
 }

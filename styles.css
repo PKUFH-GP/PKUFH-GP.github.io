@@ -461,3 +461,6 @@ button.ghost {
 .detail-wrap { min-width: 0; }
 .metric-row { gap: 12px; }
 .metric-row strong { text-align: right; overflow-wrap: anywhere; }
+
+.calibration-note { margin: 0.4em 0 0.8em; padding: 0.65em 0.85em; border-left: 3px solid #30627a; color: #203943; background: #f1f6f7; font-size: 0.94rem; line-height: 1.4; }
+html[lang="en"] .calibration-note [lang="zh-CN"], html[lang="zh-CN"] .calibration-note [lang="en"] { display:none; }
